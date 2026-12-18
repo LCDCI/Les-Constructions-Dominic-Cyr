@@ -480,9 +480,7 @@ const MySitePage = () => {
   const [selectedPath, projectIdentifier, selectedSubpage] = sitePath
     .split('/')
     .filter(Boolean);
-  const [language, setLanguage] = useState(
-    normalizeLanguage(i18n.language)
-  );
+  const [language, setLanguage] = useState(normalizeLanguage(i18n.language));
   const [groups, setGroups] = useState([]);
   const [items, setItems] = useState([]);
   const [drafts, setDrafts] = useState({});
