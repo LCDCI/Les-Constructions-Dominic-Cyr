@@ -8,13 +8,14 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { fetchPublicSiteContent } from '../../features/siteContent/api/siteContentApi';
+import { normalizeLanguage } from '../../utils/language';
 import '../../styles/Footers/HomeFooter.css';
 
 export default function HomeFooter() {
   const { t, i18n } = useTranslation();
   const [content, setContent] = useState({});
   const currentYear = new Date().getFullYear();
-  const language = i18n.language?.startsWith('fr') ? 'fr' : 'en';
+  const language = normalizeLanguage(i18n.language);
 
   useEffect(() => {
     let active = true;

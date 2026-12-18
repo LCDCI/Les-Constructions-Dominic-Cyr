@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { quoteApi } from '../../api/quoteApi';
+import { quoteApi } from '../api/quoteApi';
 import '../styles/QuoteForm.css';
 
 /**

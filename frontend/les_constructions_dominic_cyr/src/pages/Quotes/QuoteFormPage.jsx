@@ -6,6 +6,10 @@ import axios from 'axios';
 import { MdDelete, MdAdd, MdClose } from 'react-icons/md';
 import { AiOutlineEye } from 'react-icons/ai';
 import ErrorModal from '../../features/users/components/ErrorModal';
+import {
+  QUOTE_CATEGORIES,
+  QUOTE_PAYMENT_TERMS,
+} from '../../features/quotes/quoteOptions';
 import './QuoteFormPage.css';
 
 /**
@@ -13,7 +17,7 @@ import './QuoteFormPage.css';
  * Premium Create/Edit Bill Estimate with full customer info and payment terms
  */
 const QuoteFormPage = () => {
-  const { t } = useTranslation(['quotes', 'translation']);
+  const { t, i18n } = useTranslation(['quotes', 'translation']);
   const { getAccessTokenSilently, user } = useAuth0();
   const location = useLocation();
   const navigate = useNavigate();
@@ -58,18 +62,6 @@ const QuoteFormPage = () => {
       .split('T')[0],
     notes: '',
   });
-
-  const quoteCategories = [
-    'Kitchen',
-    'Bathroom',
-    'Flooring',
-    'Painting',
-    'Electrical',
-    'Plumbing',
-    'Roofing',
-    'Renovation',
-    'Custom',
-  ];
 
   useEffect(() => {
     if (!showPreview) return;
@@ -380,6 +372,13 @@ const QuoteFormPage = () => {
     navigate('/quotes');
   };
 
+  const paymentTermOption = QUOTE_PAYMENT_TERMS.find(
+    option => option.value === formData.paymentTerms
+  );
+  const paymentTermLabel = paymentTermOption
+    ? t(paymentTermOption.translationKey)
+    : formData.paymentTerms;
+
   return (
     <div className="quote-form-page">
       <form onSubmit={handleSubmit} className="quote-form-container">
@@ -439,9 +438,9 @@ const QuoteFormPage = () => {
                     }
                     className="form-select"
                   >
-                    {quoteCategories.map(cat => (
-                      <option key={cat} value={cat}>
-                        {cat}
+                    {QUOTE_CATEGORIES.map(category => (
+                      <option key={category.value} value={category.value}>
+                        {t(category.translationKey)}
                       </option>
                     ))}
                   </select>
@@ -449,11 +448,14 @@ const QuoteFormPage = () => {
                 <div className="detail-item">
                   <label>{t('quote.issuedDate') || 'Issued Date'}</label>
                   <p className="detail-value">
-                    {new Date().toLocaleDateString('en-US', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
+                    {new Date().toLocaleDateString(
+                      i18n.language === 'fr' ? 'fr-CA' : 'en-US',
+                      {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      }
+                    )}
                   </p>
                 </div>
               </div>
@@ -538,12 +540,11 @@ const QuoteFormPage = () => {
                     }
                     className="form-select"
                   >
-                    <option value="Net 15">Net 15</option>
-                    <option value="Net 30">Net 30</option>
-                    <option value="Net 45">Net 45</option>
-                    <option value="Net 60">Net 60</option>
-                    <option value="Due on Receipt">Due on Receipt</option>
-                    <option value="50% Deposit">50% Deposit</option>
+                    {QUOTE_PAYMENT_TERMS.map(paymentTerm => (
+                      <option key={paymentTerm.value} value={paymentTerm.value}>
+                        {t(paymentTerm.translationKey)}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <div className="form-group">
@@ -708,7 +709,7 @@ const QuoteFormPage = () => {
               </div>
               <div className="summary-row">
                 <span>{t('quote.paymentTerms') || 'Payment Terms'}</span>
-                <strong>{formData.paymentTerms}</strong>
+                <strong>{paymentTermLabel}</strong>
               </div>
               <div className="summary-row">
                 <span>{t('quote.deliveryDate') || 'Delivery Date'}</span>

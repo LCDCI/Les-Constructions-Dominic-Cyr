@@ -19,6 +19,7 @@ import CreateProjectForm from '../features/projects/components/CreateProjectForm
 import { useBackendUser } from '../hooks/useBackendUser';
 import { projectApi } from '../features/projects/api/projectApi';
 import { getFileUrl } from '../utils/filesService';
+import { normalizeLanguage } from '../utils/language';
 import '../styles/MySitePage.css';
 
 const FIELD_LABEL_KEYS = {
@@ -480,7 +481,7 @@ const MySitePage = () => {
     .split('/')
     .filter(Boolean);
   const [language, setLanguage] = useState(
-    i18n.language?.startsWith('fr') ? 'fr' : 'en'
+    normalizeLanguage(i18n.language)
   );
   const [groups, setGroups] = useState([]);
   const [items, setItems] = useState([]);

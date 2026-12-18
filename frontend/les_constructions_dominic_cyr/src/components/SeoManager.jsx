@@ -1,14 +1,12 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { normalizeLanguage } from '../utils/language';
 
 const SITE_URL = 'https://constructions-dominiccyr.com';
 const COMPANY_NAME = 'Les Constructions Dominic Cyr Inc.';
 const FORESTA_URL = `${SITE_URL}/projects/proj-001-foresta/overview`;
 const SOCIAL_IMAGE_URL = `${SITE_URL}/fallback.jpg`;
-
-const getLanguage = language =>
-  language?.toLowerCase().startsWith('fr') ? 'fr' : 'en';
 
 const getMetadata = (pathname, language) => {
   const isFrench = language === 'fr';
@@ -138,7 +136,7 @@ const setLink = (rel, href, id) => {
 export default function SeoManager() {
   const { pathname } = useLocation();
   const { i18n } = useTranslation();
-  const language = getLanguage(i18n.language);
+  const language = normalizeLanguage(i18n.language);
 
   useEffect(() => {
     const metadata = getMetadata(pathname, language);

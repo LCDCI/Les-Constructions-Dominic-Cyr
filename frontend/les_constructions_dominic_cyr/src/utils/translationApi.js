@@ -7,17 +7,17 @@ const getLocalTranslations = (language, pageName) => {
     : languageTranslations;
 };
 
-export const fetchTranslations = async (language = 'en') => {
+export const fetchTranslations = async (language = 'fr') => {
   return getLocalTranslations(language);
 };
 
-export const fetchPageTranslations = async (pageName, language = 'en') => {
+export const fetchPageTranslations = async (pageName, language = 'fr') => {
   return getLocalTranslations(language, pageName);
 };
 
 export const fetchNamespaceTranslations = async (
   namespace,
-  language = 'en'
+  language = 'fr'
 ) => {
   return getLocalTranslations(language, namespace);
 };

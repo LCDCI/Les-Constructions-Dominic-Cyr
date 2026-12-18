@@ -24,7 +24,7 @@ const FORM_TYPES = [
 ];
 
 const SalespersonFormsPage = () => {
-  const { t } = usePageTranslations('salespersonForms');
+  const { t, currentLanguage } = usePageTranslations('salespersonForms');
   const { t: tCustomer } = usePageTranslations('customerForms');
   const [forms, setForms] = useState([]);
   const [customers, setCustomers] = useState([]);
@@ -226,8 +226,8 @@ const SalespersonFormsPage = () => {
   const handleDownloadForm = async form => {
     try {
       const token = await getAccessTokenSilently();
-      await downloadFinalizedForm(form.formId, token, 'en');
-    } catch (error) {
+      await downloadFinalizedForm(form.formId, token, currentLanguage);
+    } catch {
       setSubmitError(t('errors.downloadFailed', 'Failed to download PDF.'));
     }
   };

@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import { useAuth0 } from '@auth0/auth0-react';
 import { useTranslation } from 'react-i18next';
 import useBackendUser from '../../../hooks/useBackendUser';
+import { normalizeLanguage } from '../../../utils/language';
 import LotSelector from './LotSelector';
 import { projectApi } from '../api/projectApi';
 import { uploadFile } from '../../files/api/filesApi';
@@ -175,9 +176,7 @@ const CreateProjectForm = ({ onCancel, onSuccess, onError }) => {
   const { role } = useBackendUser();
   const { i18n } = useTranslation();
   // App-level language (what the user chose before opening the form)
-  const appLanguage = (i18n.language || '').toLowerCase().startsWith('fr')
-    ? 'fr'
-    : 'en';
+  const appLanguage = normalizeLanguage(i18n.language);
   // Start with French form first
   const [currentLanguage, setCurrentLanguage] = useState('fr');
 

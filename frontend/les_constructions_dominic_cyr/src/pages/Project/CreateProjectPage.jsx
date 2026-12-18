@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CreateProjectForm from '../../features/projects/components/CreateProjectForm';
+import { normalizeLanguage } from '../../utils/language';
 import '../../styles/Project/create-project.css';
 
 const CreateProjectPage = () => {
   const { i18n } = useTranslation();
   const navigate = useNavigate();
   const [submitError, setSubmitError] = useState(null);
-  const isFrench = (i18n.language || '').toLowerCase().startsWith('fr');
+  const isFrench = normalizeLanguage(i18n.language) === 'fr';
   const pageTitle = isFrench ? 'Créer un nouveau projet' : 'Create New Project';
 
   const handleCancel = () => {

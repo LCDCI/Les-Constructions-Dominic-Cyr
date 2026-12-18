@@ -7,7 +7,7 @@ WORKDIR /app
 
 # Install dependencies inside the container so platform-specific optional packages resolve correctly
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 # Copy source code
 COPY . .

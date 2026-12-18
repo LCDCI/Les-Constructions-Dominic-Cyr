@@ -135,8 +135,8 @@ public class QuoteService {
     public List<QuoteResponseModel> getQuotesByLot(String lotIdentifier) {
         log.info("Fetching quotes for lot: {}", lotIdentifier);
 
-        UUID lotId = UUID.fromString(lotIdentifier);
-        List<Quote> quotes = quoteRepository.findByLotIdentifier(lotId);
+        String normalizedLotIdentifier = UUID.fromString(lotIdentifier).toString();
+        List<Quote> quotes = quoteRepository.findByLotIdentifier(normalizedLotIdentifier);
         return quotes.stream()
                 .map(quoteMapper::entityToResponseModel)
                 .collect(Collectors.toList());

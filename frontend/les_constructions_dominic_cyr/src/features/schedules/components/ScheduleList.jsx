@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import { normalizeLanguage } from '../../../utils/language';
 
 const ScheduleList = ({
   schedules,
@@ -18,8 +19,7 @@ const ScheduleList = ({
   const { i18n } = useTranslation();
   const [selectedLot, setSelectedLot] = useState('all');
   const dateLocale =
-    locale ||
-    (i18n.language?.toLowerCase().startsWith('fr') ? 'fr-CA' : 'en-US');
+    locale || (normalizeLanguage(i18n.language) === 'fr' ? 'fr-CA' : 'en-US');
   const formatDate = dateString => {
     const date = new Date(dateString);
     return date.toLocaleDateString(dateLocale, {

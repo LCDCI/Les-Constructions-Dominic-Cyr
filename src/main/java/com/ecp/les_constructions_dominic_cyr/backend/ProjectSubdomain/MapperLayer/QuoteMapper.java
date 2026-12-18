@@ -29,7 +29,7 @@ public class QuoteMapper {
                 .quoteNumber(quoteNumber)
                 .projectIdentifier(requestModel.getProjectIdentifier())
                 .lotIdentifier(requestModel.getLotIdentifier() != null && !requestModel.getLotIdentifier().isBlank()
-                        ? UUID.fromString(requestModel.getLotIdentifier())
+                        ? UUID.fromString(requestModel.getLotIdentifier()).toString()
                         : null)
                 .category(requestModel.getCategory())
                 .contractorId(contractorId)
@@ -57,7 +57,7 @@ public class QuoteMapper {
         return QuoteResponseModel.builder()
                 .quoteNumber(quote.getQuoteNumber())
                 .projectIdentifier(quote.getProjectIdentifier())
-                .lotIdentifier(quote.getLotIdentifier() != null ? quote.getLotIdentifier().toString() : null)
+                .lotIdentifier(quote.getLotIdentifier())
                 .category(quote.getCategory())
                 .contractorId(quote.getContractorId())
                 .lineItems(

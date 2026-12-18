@@ -1,5 +1,4 @@
 /// <reference types="vite/client" />
-// eslint-disable-next-line import/namespace
 import { defineConfig } from 'vite';
 import federation from '@originjs/vite-plugin-federation';
 import { fileURLToPath, URL } from 'url';

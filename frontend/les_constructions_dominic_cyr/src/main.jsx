@@ -11,7 +11,7 @@ import {
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import './styles/global.css';
-import './utils/i18n'; // Initialize i18n
+import { i18nReady } from './utils/i18n';
 import './utils/setupImageFallback';
 
 const AUTH_TAB_MARKER = 'lcdci-auth-tab-active';
@@ -41,20 +41,33 @@ const onRedirectCallback = appState => {
   );
 };
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <ErrorBoundary>
-    <Auth0Provider
-      domain={AUTH0_DOMAIN}
-      clientId={AUTH0_CLIENT_ID}
-      authorizationParams={{
-        redirect_uri: window.location.origin,
-        audience: getAuthAudience(),
-      }}
-      useRefreshTokens
-      cacheLocation="localstorage"
-      onRedirectCallback={onRedirectCallback}
-    >
-      <App />
-    </Auth0Provider>
-  </ErrorBoundary>
-);
+const root = ReactDOM.createRoot(document.getElementById('root'));
+
+const renderApp = () =>
+  root.render(
+    <ErrorBoundary>
+      <Auth0Provider
+        domain={AUTH0_DOMAIN}
+        clientId={AUTH0_CLIENT_ID}
+        authorizationParams={{
+          redirect_uri: window.location.origin,
+          audience: getAuthAudience(),
+        }}
+        useRefreshTokens
+        cacheLocation="localstorage"
+        onRedirectCallback={onRedirectCallback}
+      >
+        <App />
+      </Auth0Provider>
+    </ErrorBoundary>
+  );
+
+root.render(<div role="status">Chargement de l’application…</div>);
+i18nReady.then(renderApp).catch(error => {
+  root.render(
+    <div role="alert">
+      Impossible de charger les traductions. Veuillez actualiser la page.
+      {error instanceof Error ? ` ${error.message}` : ''}
+    </div>
+  );
+});

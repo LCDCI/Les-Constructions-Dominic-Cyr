@@ -5,6 +5,7 @@ import { useAuth0 } from '@auth0/auth0-react';
 import axios from 'axios';
 import { useBackendUser } from '../../hooks/useBackendUser';
 import { projectApi } from '../../features/projects/api/projectApi';
+import { normalizeLanguage } from '../../utils/language';
 
 import '../../styles/NavBars/AppNavBar.css';
 import OwnerNavBar from '../../components/NavBars/OwnerNavBar';
@@ -65,7 +66,7 @@ export default function AppNavBar() {
   const projectsNavRef = useRef(null);
   const mobileProjectsNavRef = useRef(null);
 
-  const currentLanguage = i18n.language || 'en';
+  const currentLanguage = normalizeLanguage(i18n.language);
   const isFrench = currentLanguage === 'fr';
   const portalLabels = {
     OWNER: t('nav.portalRoles.owner', 'Owner Portal'),

@@ -46,7 +46,7 @@ COPY frontend/les_constructions_dominic_cyr ./
 COPY translation-scripts/translation-files /translation-scripts/translation-files
 
 # Install dependencies and build
-RUN npm install && npm run build
+RUN npm ci && npm run build
 
 ############################################################
 # 3) FILES-SERVICE BUILD (Go)

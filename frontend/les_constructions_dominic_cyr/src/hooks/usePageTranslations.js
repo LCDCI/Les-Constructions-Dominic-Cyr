@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchPageTranslations } from '../utils/translationApi';
 import { fetchPublicSiteContent } from '../features/siteContent/api/siteContentApi';
+import { normalizeLanguage } from '../utils/language';
 
 const PUBLIC_PAGE_GROUPS = {
   home: 'home',
@@ -102,9 +103,8 @@ export const usePageTranslations = pageName => {
   const { i18n: i18nInstance } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
-  const currentLanguage = i18nInstance.language?.toLowerCase().startsWith('fr')
-    ? 'fr'
-    : 'en';
+  const currentLanguage = normalizeLanguage(i18nInstance.language);
+  const namespace = pageName?.toLowerCase();
 
   useEffect(() => {
     if (!pageName) {
@@ -112,11 +112,8 @@ export const usePageTranslations = pageName => {
     }
 
     const loadPageTranslations = async () => {
-      const namespace = pageName;
-
       setIsLoading(true);
       try {
-        // Always fetch fresh translations to ensure nav/footer are up-to-date
         const translations = await loadTranslationsForPage(
           pageName,
           currentLanguage
@@ -142,7 +139,6 @@ export const usePageTranslations = pageName => {
             globalTranslations.footer = translations.footer;
           }
           if (Object.keys(globalTranslations).length > 0) {
-            // Use merge: true, deep: true to properly overwrite existing nav/footer values
             i18nInstance.addResourceBundle(
               currentLanguage,
               'translation',
@@ -150,77 +146,26 @@ export const usePageTranslations = pageName => {
               true,
               true
             );
-            // Force a re-render by emitting a language change event
-            // This ensures the navbar updates with the latest translations
             i18nInstance.emit('languageChanged', currentLanguage);
           }
         }
 
         setIsInitialized(true);
       } catch (error) {
-        // Keep local fallback translations available when the content service is unavailable.
+        // eslint-disable-next-line no-console
+        console.error('Failed to load page translations:', error);
       } finally {
         setIsLoading(false);
       }
     };
 
     loadPageTranslations();
-  }, [pageName, currentLanguage, i18nInstance]);
-
-  // Reload translations when language changes
-  useEffect(() => {
-    if (isInitialized && pageName) {
-      const loadForNewLanguage = async () => {
-        setIsLoading(true);
-        try {
-          const translations = await loadTranslationsForPage(
-            pageName,
-            currentLanguage
-          );
-          if (translations && Object.keys(translations).length > 0) {
-            i18nInstance.addResourceBundle(
-              currentLanguage,
-              pageName,
-              translations,
-              true,
-              true
-            );
-
-            // Always update nav and footer in 'translation' namespace when language changes
-            const globalTranslations = {};
-            if (translations.nav) {
-              globalTranslations.nav = translations.nav;
-            }
-            if (translations.footer) {
-              globalTranslations.footer = translations.footer;
-            }
-            if (Object.keys(globalTranslations).length > 0) {
-              i18nInstance.addResourceBundle(
-                currentLanguage,
-                'translation',
-                globalTranslations,
-                true,
-                true
-              );
-              // Force a re-render to ensure navbar updates
-              i18nInstance.emit('languageChanged', currentLanguage);
-            }
-          }
-        } catch (error) {
-          // Keep the last loaded translations when the refresh fails.
-        } finally {
-          setIsLoading(false);
-        }
-      };
-
-      loadForNewLanguage();
-    }
-  }, [currentLanguage, pageName, isInitialized, i18nInstance]);
+  }, [pageName, namespace, currentLanguage, i18nInstance]);
 
   // Create a translation function that uses the page namespace
   const t = useCallback(
-    (key, options) => i18nInstance.t(`${pageName}:${key}`, options),
-    [i18nInstance, pageName]
+    (key, options) => i18nInstance.t(`${namespace}:${key}`, options),
+    [i18nInstance, namespace]
   );
 
   return {

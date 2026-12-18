@@ -11,6 +11,7 @@ import { fetchPublicSiteContent } from '../../features/siteContent/api/siteConte
 import LotList from '../../features/lots/components/LotList';
 import ProjectsFooter from '../../components/Footers/ProjectsFooter';
 import ProjectBanner from '../../components/ProjectBanner';
+import { normalizeLanguage } from '../../utils/language';
 import '../../styles/lots.css';
 import '../../styles/Public_Facing/foresta_LotsMap_Buttons.css';
 
@@ -150,9 +151,7 @@ const LotsPage = () => {
 
   useEffect(() => {
     let active = true;
-    const language = i18n.language?.toLowerCase().startsWith('fr')
-      ? 'fr'
-      : 'en';
+    const language = normalizeLanguage(i18n.language);
     fetchPublicSiteContent(language, `lots-${resolvedProjectId}`)
       .then(items => {
         if (!active) return;

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import '../../styles/Footers/HomeFooter.css';
 import '../../styles/Footers/ProjectsFooter.css';
 import { projectApi } from '../../features/projects/api/projectApi';
+import { normalizeLanguage } from '../../utils/language';
 
 const PROJECT_INFO = {
   'proj-001-foresta': {
@@ -47,7 +48,7 @@ const PROJECT_INFO = {
 export default function ProjectsFooter({ projectId }) {
   const { i18n, t } = useTranslation();
   const currentYear = new Date().getFullYear();
-  const isFrench = i18n.language?.startsWith('fr');
+  const isFrench = normalizeLanguage(i18n.language) === 'fr';
   const [project, setProject] = useState(null);
 
   useEffect(() => {

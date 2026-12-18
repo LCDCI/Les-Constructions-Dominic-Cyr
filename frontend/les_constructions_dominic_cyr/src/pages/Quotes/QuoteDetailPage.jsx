@@ -5,6 +5,7 @@ import { useAuth0 } from '@auth0/auth0-react';
 import axios from 'axios';
 import { MdArrowBack, MdPrint } from 'react-icons/md';
 import ErrorModal from '../../features/users/components/ErrorModal';
+import { QUOTE_CATEGORIES } from '../../features/quotes/quoteOptions';
 import './QuoteDetailPage.css';
 
 /**
@@ -12,7 +13,7 @@ import './QuoteDetailPage.css';
  * Displays full quote details with all line items
  */
 const QuoteDetailPage = () => {
-  const { t } = useTranslation(['quotes', 'translation']);
+  const { t, i18n } = useTranslation(['quotes', 'translation']);
   const { quoteNumber } = useParams();
   const navigate = useNavigate();
   const { getAccessTokenSilently } = useAuth0();
@@ -267,6 +268,10 @@ const QuoteDetailPage = () => {
   const gst = subtotal * 0.05;
   const qst = subtotal * 0.09975;
   const total = quote.totalAmount || subtotal + gst + qst;
+  const quoteCategory = QUOTE_CATEGORIES.find(
+    category => category.value === quote.category
+  );
+  const dateLocale = i18n.language === 'fr' ? 'fr-CA' : 'en-US';
 
   return (
     <div className="quote-detail-page">
@@ -294,12 +299,16 @@ const QuoteDetailPage = () => {
               <span className="meta-label">
                 {t('quote.category') || 'Category'}
               </span>
-              <span className="meta-value">{quote.category || 'N/A'}</span>
+              <span className="meta-value">
+                {quoteCategory
+                  ? t(quoteCategory.translationKey)
+                  : quote.category || 'N/A'}
+              </span>
             </div>
             <div className="meta-item">
               <span className="meta-label">{t('quote.date') || 'Date'}</span>
               <span className="meta-value">
-                {new Date(quote.createdAt).toLocaleDateString('en-US', {
+                {new Date(quote.createdAt).toLocaleDateString(dateLocale, {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',
@@ -440,7 +449,7 @@ const QuoteDetailPage = () => {
                     {t('quote.approvedDate') || 'Approved Date'}
                   </span>
                   <span className="status-value">
-                    {new Date(quote.approvedAt).toLocaleDateString('en-US', {
+                    {new Date(quote.approvedAt).toLocaleDateString(dateLocale, {
                       year: 'numeric',
                       month: 'long',
                       day: 'numeric',

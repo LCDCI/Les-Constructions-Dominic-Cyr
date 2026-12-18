@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/named
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { quoteApi } from '../api/quoteApi';
 

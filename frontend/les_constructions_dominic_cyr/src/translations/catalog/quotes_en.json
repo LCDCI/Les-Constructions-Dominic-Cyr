@@ -30,8 +30,27 @@
     "project": "Project",
     "lot": "Lot",
     "category": "Category",
+    "categories": {
+      "kitchen": "Kitchen",
+      "bathroom": "Bathroom",
+      "flooring": "Flooring",
+      "painting": "Painting",
+      "electrical": "Electrical",
+      "plumbing": "Plumbing",
+      "roofing": "Roofing",
+      "renovation": "Renovation",
+      "custom": "Custom"
+    },
     "description": "Description",
     "paymentTerms": "Payment Terms",
+    "paymentTermOptions": {
+      "net15": "Net 15 days",
+      "net30": "Net 30 days",
+      "net45": "Net 45 days",
+      "net60": "Net 60 days",
+      "dueOnReceipt": "Due on receipt",
+      "deposit": "50% deposit"
+    },
     "deliveryDate": "Delivery Date",
     "notes": "Notes",
     "itemDetails": "Item Details",

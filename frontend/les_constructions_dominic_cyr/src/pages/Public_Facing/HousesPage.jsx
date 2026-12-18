@@ -6,6 +6,7 @@ import ProjectsFooter from '../../components/Footers/ProjectsFooter';
 import { usePageTranslations } from '../../hooks/usePageTranslations';
 import ProjectBanner from '../../components/ProjectBanner';
 import { getFileUrl } from '../../utils/filesService';
+import { normalizeLanguage } from '../../utils/language';
 import { projectApi } from '../../features/projects/api/projectApi';
 import { fetchPublicSiteContent } from '../../features/siteContent/api/siteContentApi';
 import '../../styles/Public_Facing/houses.css';
@@ -44,9 +45,7 @@ export default function HousesPage() {
   useEffect(() => {
     if (!projectIdentifier) return undefined;
     let active = true;
-    const language = i18n.language?.toLowerCase().startsWith('fr')
-      ? 'fr'
-      : 'en';
+    const language = normalizeLanguage(i18n.language);
 
     fetchPublicSiteContent(language, `houses-${projectIdentifier}`)
       .then(items => {
@@ -139,7 +138,7 @@ export default function HousesPage() {
     [house.imageIdentifier, house.secondImageIdentifier].filter(Boolean);
 
   const getHouseDescription = house => {
-    const isFrench = i18n.language?.startsWith('fr');
+    const isFrench = normalizeLanguage(i18n.language) === 'fr';
     return (
       (isFrench ? house.descriptionFr : house.descriptionEn) ||
       house.description ||

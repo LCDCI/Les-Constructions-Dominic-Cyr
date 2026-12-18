@@ -206,7 +206,7 @@ export async function getFormsByLot(lotId, options = {}, token) {
 export async function downloadFinalizedForm(
   formId,
   token,
-  language = 'en',
+  language = 'fr',
   { forceGenerated = false } = {}
 ) {
   const generatedQuery = forceGenerated ? '&generated=true' : '';

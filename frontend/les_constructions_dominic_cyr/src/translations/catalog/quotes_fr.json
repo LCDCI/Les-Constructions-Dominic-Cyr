@@ -30,8 +30,27 @@
     "project": "Projet",
     "lot": "Lot",
     "category": "Catégorie",
+    "categories": {
+      "kitchen": "Cuisine",
+      "bathroom": "Salle de bain",
+      "flooring": "Revêtements de sol",
+      "painting": "Peinture",
+      "electrical": "Électricité",
+      "plumbing": "Plomberie",
+      "roofing": "Toiture",
+      "renovation": "Rénovation",
+      "custom": "Sur mesure"
+    },
     "description": "Description",
     "paymentTerms": "Conditions de paiement",
+    "paymentTermOptions": {
+      "net15": "Net 15 jours",
+      "net30": "Net 30 jours",
+      "net45": "Net 45 jours",
+      "net60": "Net 60 jours",
+      "dueOnReceipt": "Payable à la réception",
+      "deposit": "Acompte de 50 %"
+    },
     "deliveryDate": "Date de livraison",
     "notes": "Notes",
     "itemDetails": "Détails des articles",

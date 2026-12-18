@@ -39,7 +39,7 @@ export default function AddUserModal({
   onCreate,
   isSubmitting,
 }) {
-  const { t } = useTranslation('usersPage');
+  const { t } = useTranslation('userspage');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [primaryEmail, setPrimaryEmail] = useState('');

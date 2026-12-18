@@ -5,6 +5,7 @@ import PhoneInput from 'react-phone-number-input';
 import { validate } from 'react-email-validator';
 import { useTranslation } from 'react-i18next';
 import { projectApi } from '../features/projects/api/projectApi';
+import { normalizeLanguage } from '../utils/language';
 /**
  * Reusable InquiryForm component
  * Props:
@@ -14,7 +15,7 @@ import { projectApi } from '../features/projects/api/projectApi';
 
 export default function InquiryForm({ onSuccess, className }) {
   const { t, i18n } = useTranslation('contact');
-  const currentLanguage = i18n.language || 'fr';
+  const currentLanguage = normalizeLanguage(i18n.language);
 
   const fallback = {
     fr: {
@@ -249,7 +250,7 @@ export default function InquiryForm({ onSuccess, className }) {
                 key={project.projectIdentifier}
                 value={project.projectIdentifier}
               >
-                {`${i18n.language?.toLowerCase().startsWith('fr') ? 'Projet résidentiel' : 'Residential project'} — ${project.projectName || project.projectIdentifier}`}
+                {`${currentLanguage === 'fr' ? 'Projet résidentiel' : 'Residential project'} — ${project.projectName || project.projectIdentifier}`}
               </option>
             ))}
             <option value="renovation">

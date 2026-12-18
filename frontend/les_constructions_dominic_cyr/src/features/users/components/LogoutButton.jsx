@@ -1,7 +1,7 @@
 // src/components/LogoutButton.jsx
 import React from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { clearAppSession } from '../auth/clearAppSession';
+import { clearAppSession } from '../api/clearAppSession';
 
 export default function LogoutButton({
   className = 'btn-portal',

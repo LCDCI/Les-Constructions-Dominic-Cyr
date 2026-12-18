@@ -22,6 +22,7 @@ import {
 } from 'react-icons/fa';
 import { usePageTranslations } from '../../hooks/usePageTranslations';
 import ProjectsFooter from '../../components/Footers/ProjectsFooter';
+import { normalizeLanguage } from '../../utils/language';
 import ProjectBanner from '../../components/ProjectBanner';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE || '/api/v1';
@@ -49,9 +50,7 @@ const LivingEnvironmentPage = () => {
           return;
         }
 
-        const lang = i18n.language?.toLowerCase().startsWith('fr')
-          ? 'fr'
-          : 'en';
+        const lang = normalizeLanguage(i18n.language);
         const url = `${API_BASE_URL}/projects/${projectIdentifier}/living-environment?lang=${lang}`;
 
         const response = await fetch(url, {
